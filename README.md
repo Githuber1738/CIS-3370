@@ -78,6 +78,13 @@ pip install -r requirements.txt
    kaggle datasets download -d ymirsky/network-attack-dataset-kitsune -f "OS Scan/OS_Scan_dataset.csv" --unzip -p data/kitsune/os_scan
    kaggle datasets download -d ymirsky/network-attack-dataset-kitsune -f "OS Scan/OS_Scan_labels.csv" --unzip -p data/kitsune/os_scan
    ```
+   On newer versions of the `kaggle` CLI (confirmed with 2.2.5), `--unzip` preserves the zip's internal
+   `OS Scan/` folder, landing the files at `data/kitsune/os_scan/OS Scan/*.csv` instead of flat —
+   `config/config.yaml` expects them flat. If `ls data/kitsune/os_scan` shows an `OS Scan` subfolder, flatten it:
+   ```bash
+   mv "data/kitsune/os_scan/OS Scan/"*.csv data/kitsune/os_scan/
+   rmdir "data/kitsune/os_scan/OS Scan"
+   ```
    (See `scripts/download_kitsune.sh` for background on why this scenario specifically — confirmed from xNIDS's own reference code, not guessed.)
 
 ## Running the pipeline
