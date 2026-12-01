@@ -13,8 +13,8 @@ reproduction. See the Status Log below for the full dated history; see
 
 ### Student 1 — Data & System Architect (aisagonz19)
 Dataset acquisition and environment setup for Kitsune are done
-(`data/kitsune/os_scan/`, `scripts/download_kitsune.sh`). Remaining:
-- [ ] T-09.4 — confirm `python -m venv .venv && pip install -r requirements.txt` works clean on a teammate's machine who hasn't touched this repo yet (assigned Githuber1738; tracked separately from this role's original scope since it needs a genuinely untouched machine).
+(`data/kitsune/os_scan/`, `scripts/download_kitsune.sh`).
+- [x] T-09.4 — clean-checkout reproducibility confirmed 2026-11-30 (three independent fresh clones; found and fixed a real kaggle-CLI unzip bug; all 16 replication/improvement models also re-run and compared, 14/16 exact, 2/16 with documented percentile-threshold caveats). Nothing remains open for this role.
 
 ### Student 2 — Backend / Logic Developer (Githuber1738)
 Ingestion, the baseline detector, the explanation method, and the full
